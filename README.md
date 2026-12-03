@@ -36,4 +36,4 @@ data/     personal training data (local only, excluded by .gitignore)
 ## Status
 December 2026: specification and wireframes done; build 1 (full MVP) done and tested on the computer; iPhone test next.
 
-Run the logic tests: `node --test app/tests/`
+Run the logic tests: `node --test app/tests/*.test.mjs`

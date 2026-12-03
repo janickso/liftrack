@@ -102,7 +102,7 @@ Own workout tracker that stays mine: no subscription, no account. Replaces Heavy
    HeavySet CSV format, checked by Janick before import):
    - "Kraft restart" lifting: Tag 1 = 17.11.2026, Tag 2 = 24.11.2026, Tag 3 = 02.12.2026
    - block holds (pocket): Tag 1 = 24.11.2026, Tag 2 = 27.11.2026, Tag 3 = 30.11.2026
-     (Tag 3: ramp table, working sets 3 × 60 kg with 3, 4, 4 reps)
+     (Tag 3: ramp table, working sets 3 × 60 kg with 3, 4, 4 reps; imported as block lifts "Block Lift Pocket": the notes said holds, but they were lifts)
    - older notes: rough dates 2024–2025 (newest on top; "Oct / Nov / Base phase: Dec"
      markers); exact spacing proposed by Claude, checked by Janick
    - Conversion done 2026-12-03: data/history/training_notes_import.csv (371 sets,
