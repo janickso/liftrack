@@ -5,7 +5,8 @@ Janick reviews, tests on the iPhone and decides. This log records each build ste
 
 | Date | Step | Result | Spec changes |
 |---|---|---|---|
-| 2026-12-03 | Build 1: full MVP as a home-screen web app (plain HTML/CSS/JS, no build tools, service worker for offline) in `app/` | 7 logic tests pass (`node --test app/tests/`); browser click-through (import, builder, logging, undo, warm-up ramp, block-hold timer, pause & exit, summary, backlog date) without errors; real history import: 2289 sets, 158 sessions, 60 exercises; export → import round trip complete | Block holds: FINISH REP adds the rep to the current set; LOG stores the set (to confirm) |
+| 2026-12-03 | Build 1: full MVP as a home-screen web app (plain HTML/CSS/JS, no build tools, service worker for offline) in `app/` | 7 logic tests pass (`node --test app/tests/`); browser click-through (import, builder, logging, undo, warm-up ramp, block-hold timer, pause & exit, summary, backlog date) without errors; real history import: 2289 sets, 158 sessions, 60 exercises; export → import round trip complete | – |
+| 2026-12-03 | Block holds: one hold = one set (FINISH SET logs kg × 1 with the hold time); block lifts unchanged | Browser test: hold logged as 60×1 @5s, rest 1:20 starts | Spec 5: holds ≠ lifts |
 
 ## Open after build 1
 - Install on the iPhone: needs HTTPS hosting (decision pending).

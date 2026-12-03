@@ -198,8 +198,8 @@ function startRest(s, ex, sec = ex.rest.sec) {
 }
 
 /**
- * FINISH in the timer modal. Block hold: completed reps are added to the reps field and
- * the rest starts. Repeaters / hangs: one set is logged per completed set or hang.
+ * FINISH in the timer modal. Block hold: one hold = one set (kg × 1, hold time), then the
+ * rest starts. Repeaters: one set per completed set; hangs: one set per completed hang.
  */
 function finishTimer(s, ex, units, t) {
   const d = drafts[ex.id];
@@ -207,18 +207,12 @@ function finishTimer(s, ex, units, t) {
   const sug = suggestion(s, ex.id, today.length);
   const kgV = d.kg !== '' ? +d.kg : sug ? sug.kg : 0;
   if (units === 0) { render(); return; }
-  if (ex.type === 'blockhold') {
-    d.reps = String((+d.reps || 0) + units);
-    startRest(s, ex, t.rest || ex.rest.sec);
-    render();
-    toast(`${d.reps} rep(s) in this set – tap LOG when the set is done`);
-    return;
-  }
   for (let i = 0; i < units; i++) {
     logSet(s.id, ex.id, ex.type === 'repeaters'
       ? { kg: kgV, reps: t.reps, dur: t.hang }
-      : { kg: kgV, reps: 1, dur: t.hang });
+      : { kg: kgV, reps: 1, dur: ex.type === 'blockhold' ? t.hold : t.hang });
   }
+  if (ex.type === 'blockhold') startRest(s, ex, t.rest || ex.rest.sec);
   render();
   toast(`${units} set(s) logged`, 'Undo', () => { undo(); render(); });
 }

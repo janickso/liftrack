@@ -72,8 +72,9 @@ Own workout tracker that stays mine: no subscription, no account. Replaces Heavy
      closes the modal.
      Hold duration is a setting per
      exercise, from 5 s upward in 1 s steps (default 5 s, Janick is assessing; research notes 2026-12-02: C4HP
-     recruitment pulls 3–5 s, Lattice block test 7 s, López max hangs ~10 s). At the end of hand 2's hold: signal; FINISH REP adds the rep to
-     the current set (LOG stores the set when complete), modal closes,
+     recruitment pulls 3–5 s, Lattice block test 7 s, López max hangs ~10 s). At the end of hand 2's hold: signal; FINISH SET logs the hold as
+     one set (kg × 1, hold time): holds are one hold per set, unlike block lifts (sets
+     of 1–5 reps, logged with LOG). Modal closes,
      then an 80 s rest countdown in the exercise timer field (80 s + 10 s prep = 1:30); when it ends, the field turns into the
      "next rep" button and waits.
    - Rest (exercise rest timer): block lifts 1:30; block holds 80 s (+ 10 s prep).

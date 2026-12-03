@@ -26,7 +26,7 @@ export function openTimerModal(ex, onFinish, setTick, onCancel) {
   const run = { started: null, pausedAt: null, pausedMs: 0, lastIndex: -1, doneSignaled: false };
   let phases = timerPhases(ex.type, t);
   const elapsed = (now) => (run.started ? ((run.pausedAt ?? now) - run.started - run.pausedMs) / 1000 : 0);
-  const label = ex.type === 'blockhold' ? 'FINISH REP' : 'FINISH SET';
+  const label = 'FINISH SET';
 
   openModal(`<div class="sheet-head"><button data-close>Cancel</button><b>${esc(ex.name)}</b><button data-adjust>Adjust</button></div>
     <button class="timerface" data-face>
