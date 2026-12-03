@@ -3,6 +3,7 @@ import { icon } from './icons.js';
 import { state, save, activeSession } from './store.js';
 import { unlockAudio, ding, keepAwake, persistStorage } from './device.js';
 import { mmss } from './calc.js';
+import { toast } from './ui.js';
 import { renderHome } from './views/home.js';
 import { renderTraining } from './views/training.js';
 import { renderSummary, renderPreview } from './views/summary.js';
@@ -25,6 +26,7 @@ let viewTick = null;
 /** Go to a view and render it. */
 export function go(name, params = {}) {
   document.querySelector('.toast')?.remove();
+  if (updateReady && name !== 'training') { location.reload(); return; }
   route.name = name;
   route.params = params;
   render();
@@ -106,5 +108,21 @@ document.addEventListener('visibilitychange', () => {
 
 setInterval(tick, 250);
 persistStorage();
-if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js');
+// ---------- updates ----------
+// A pushed update is fetched in the background; the app then reloads once to show it,
+// but never during training (it waits until you leave the training screen).
+let updateReady = false;
+if ('serviceWorker' in navigator && window.isSecureContext) {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js').then((reg) => {
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
+  });
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return; // first install, nothing to update
+    if (route.name === 'training' || document.querySelector('.modal-back')) {
+      updateReady = true;
+      toast('Update loaded – applies when you leave training');
+    } else location.reload();
+  });
+}
 go('home');

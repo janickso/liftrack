@@ -38,9 +38,15 @@ HeavySet screenshot) are excluded via .gitignore.
 
 ### 2026-12-03 – Design: flat and black
 The wireframes only fixed layout and function, not looks. Design: black background, flat
-surfaces, 1 px corner radius everywhere, no shadows/gradients/blur, one orange accent;
+surfaces, 1 px corner radius everywhere, no shadows/gradients/blur, one accent colour (blue; green for main actions, orange/red kept for the timers);
 records keep a subtle yellow highlight. Icons: Google Material Icons, "Sharp" style
 (Apache License 2.0), inlined as SVG so they work offline.
+
+### 2026-12-03 – Updates reach the phone automatically
+The service worker checks for a new version when the app opens or comes back to the
+foreground; when one is installed, the app reloads once to show it – never during
+training (then it waits until the training screen is left). Every change bumps VERSION
+in sw.js.
 
 ### 2026-12-03 – License
 No license file for now; decided when the product is done.
