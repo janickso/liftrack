@@ -79,8 +79,10 @@ function exerciseHTML(s, ex, bw) {
   const rec = records().bySet;
   const chartSessions = [...hist.slice(0, 19).reverse(), ...(today.length ? [s] : [])];
   const point = (sess) => {
-    const st = exerciseStats(setsOf(sess, ex.id), ex.type, bwOf(sess));
-    return { y: metric === 'vol' ? st.volume : metric === '1rm' ? st.e1rm : st.maxKg };
+    const xs = setsOf(sess, ex.id);
+    const st = exerciseStats(xs, ex.type, bwOf(sess));
+    const y = metric === 'vol' ? st.volume : metric === '1rm' ? st.e1rm : st.maxKg;
+    return { y, tip: `${fmtDate(sess.start)} · ${num(Math.round(y * 10) / 10)} kg · ${setsText(xs)}` };
   };
   const noE1 = TIMER_TYPES.includes(ex.type);
   return `

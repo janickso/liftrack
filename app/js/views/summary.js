@@ -2,7 +2,7 @@
 import { icon } from '../icons.js';
 import { state, sessionsSorted, setsOf, records, bwOf } from '../store.js';
 import { go } from '../app.js';
-import { finishSession, deleteExerciseSets, deleteSet, moveSession, logSet, sessionById } from '../actions.js';
+import { finishSession, deleteSession, deleteExerciseSets, deleteSet, moveSession, logSet, sessionById } from '../actions.js';
 import { startWorkout } from './home.js';
 import { setVolume, num } from '../calc.js';
 import { esc, fmtDate, fmtTime, fmtDuration, kg, lineChart, openModal, confirmBox, toast } from '../ui.js';
@@ -46,7 +46,7 @@ function pageHTML(shown, list, selectedId, workoutName, chartSessions) {
     <header class="sumhead"><h1>${esc(workoutName)}</h1>
       ${shown ? `<div class="muted">${fmtDate(shown.start)} · finished ${fmtTime(shown.end ?? Date.now())} · ${fmtDuration(dur)}</div>
       <div class="big">${kg(sessionTotal(shown))} <small>lifted</small></div>` : ''}</header>
-    ${lineChart(chartSessions.slice(0, 20).reverse().map((x) => ({ y: sessionTotal(x) })))}
+    ${lineChart(chartSessions.slice(0, 20).reverse().map((x) => ({ y: sessionTotal(x), tip: `${fmtDate(x.start)} · ${kg(sessionTotal(x))}` })))}
     <div class="muted small center">total weight lifted per workout</div>
     <div data-details>${detailsHTML(shown, !!shown)}</div>
     <h2>Past workouts</h2>
@@ -120,11 +120,19 @@ export function renderSummary(root, params) {
   const chart = [today, ...sameWorkout(today, today.workoutId).filter((x) => x.id !== today.id)];
   root.innerHTML = `<main class="summary">${pageHTML(shown, list, shown.id, today.name, chart)}
     <button class="row" data-date><span>${icon('event')} Change date / time (backlog)</span></button>
+    <button class="row danger-text" data-delsession><span>${icon('delete')} Delete this workout</span></button>
     <div class="bottombar"><button class="btn" data-back>Back</button><button class="btn primary" data-finish>${today.status === 'active' ? 'Finish' : 'Done'}</button></div></main>`;
   const rerender = () => renderSummary(root, { ...params });
   wireEditing(root, shown, rerender);
   root.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => go('summary', { ...params, viewId: b.dataset.pick })));
   root.querySelector('[data-date]').addEventListener('click', () => dateModal(today.id, rerender));
+  root.querySelector('[data-delsession]').addEventListener('click', async () => {
+    const isToday = shown.id === today.id;
+    const ok = await confirmBox(`Delete the workout of ${fmtDate(shown.start)} with all its sets? This cannot be undone.`, 'Delete', true);
+    if (!ok) return;
+    deleteSession(shown.id);
+    if (isToday) go('home'); else go('summary', { sessionId: today.id });
+  });
   root.querySelector('[data-back]').addEventListener('click', () => go(today.status === 'active' ? 'training' : 'home'));
   root.querySelector('[data-finish]').addEventListener('click', () => {
     if (today.status === 'active') finishSession(today.id);

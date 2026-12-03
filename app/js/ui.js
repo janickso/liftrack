@@ -6,12 +6,11 @@ export function esc(v) {
   return String(v ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 
-/** Date like "Tue 02.12.2026". */
+/** Date like "02.12.2026". */
 export function fmtDate(ms) {
   const d = new Date(ms);
   const p = (n) => String(n).padStart(2, '0');
-  const wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()];
-  return `${wd} ${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
+  return `${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}`;
 }
 
 /** Time like "18:05". */
@@ -77,8 +76,9 @@ export function confirmBox(text, okLabel = 'OK', destructive = false) {
 }
 
 /**
- * Line chart as SVG. points: [{x: label, y: number}] oldest → newest.
+ * Line chart as SVG. points: [{y: number, tip: text}] oldest → newest.
  * The y-axis spans only min → max ("squashed"), so small changes stay visible.
+ * Touching the chart highlights the nearest workout and shows its tip.
  */
 export function lineChart(points, unit = 'kg') {
   if (points.length === 0) return '<div class="chart empty">No history yet</div>';
@@ -89,8 +89,43 @@ export function lineChart(points, unit = 'kg') {
   const x = (i) => (points.length === 1 ? W / 2 : P + (i * (W - 2 * P)) / (points.length - 1));
   const y = (v) => H - P - ((v - min) / (max - min)) * (H - 2 * P);
   const path = points.map((p, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(p.y).toFixed(1)}`).join(' ');
-  const dots = points.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.y).toFixed(1)}" r="${i === points.length - 1 ? 3.5 : 2}"/>`).join('');
-  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="chart">
-    <path d="${path}"/>${dots}</svg>
+  const dots = points.map((p, i) => `<circle data-i="${i}" cx="${x(i).toFixed(1)}" cy="${y(p.y).toFixed(1)}" r="${i === points.length - 1 ? 3.5 : 2}"/>`).join('');
+  const tips = esc(JSON.stringify(points.map((p) => p.tip || `${num(p.y)} ${unit}`)));
+  return `<div class="chart" data-tips="${tips}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-label="chart">
+    <path d="${path}"/>${dots}</svg><div class="chart-tip hidden"></div>
     <div class="chart-labels"><span>${num(Math.max(...ys))} ${unit}</span><span>${num(Math.min(...ys))} ${unit}</span></div></div>`;
 }
+
+/** Highlight the chart point nearest to the finger and show its tip. */
+function chartTouch(e) {
+  const chart = e.target.closest?.('.chart[data-tips]');
+  if (!chart) return;
+  const dots = [...chart.querySelectorAll('circle')];
+  if (!dots.length) return;
+  const svg = chart.querySelector('svg').getBoundingClientRect();
+  const rel = (e.clientX - svg.left) / svg.width * 320;
+  let best = 0;
+  dots.forEach((d, i) => { if (Math.abs(+d.getAttribute('cx') - rel) < Math.abs(+dots[best].getAttribute('cx') - rel)) best = i; });
+  dots.forEach((d, i) => d.classList.toggle('hl', i === best));
+  const tip = chart.querySelector('.chart-tip');
+  tip.textContent = JSON.parse(chart.dataset.tips)[best];
+  tip.classList.remove('hidden');
+}
+document.addEventListener('pointerdown', chartTouch);
+document.addEventListener('pointermove', (e) => { if (e.buttons || e.pointerType === 'touch') chartTouch(e); });
+
+// Keyboard: keep bottom sheets above the on-screen keyboard (iOS keeps fixed elements behind it).
+if (window.visualViewport) {
+  const vv = window.visualViewport;
+  const fit = () => {
+    const kb = Math.max(0, window.innerHeight - vv.height - vv.offsetTop);
+    document.documentElement.style.setProperty('--kb', `${kb}px`);
+    document.documentElement.style.setProperty('--vvh', `${vv.height}px`);
+  };
+  vv.addEventListener('resize', fit);
+  vv.addEventListener('scroll', fit);
+  fit();
+}
+
+// No pinch zoom (iOS ignores user-scalable=no in some cases).
+document.addEventListener('gesturestart', (e) => e.preventDefault());

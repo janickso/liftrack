@@ -5,7 +5,7 @@ import { go, render } from '../app.js';
 import { num } from '../calc.js';
 import { exportCSV, parseCSV, importRows } from '../csv.js';
 import { uid } from '../store.js';
-import { esc, fmtDate, openModal, toast } from '../ui.js';
+import { esc, fmtDate, openModal, toast, confirmBox } from '../ui.js';
 
 /** Records tab: per exercise, newest record first, then most completed sets. */
 export function renderRecords(root) {
@@ -41,12 +41,20 @@ export function renderSettings(root) {
       <label class="row"><span>${icon('download')} Import CSV (HeavySet or liftrack export)</span><input type="file" accept=".csv,text/csv" data-import hidden></label>
     </div>
     <p class="muted small">Export regularly: if the phone is lost or the app removed, the export file restores everything.</p>
+    <div class="list"><button class="row danger-text" data-reset><span>${icon('delete')} Delete all data</span></button></div>
+    <p class="muted small">For a fresh start before importing a corrected history file. Export first if unsure.</p>
   </main>`;
   const $ = (s) => root.querySelector(s);
   $('[data-back]').addEventListener('click', () => go('home'));
   $('[data-bw]').addEventListener('change', (e) => { change((st) => { st.settings.bw = e.target.value === '' ? null : +e.target.value; }); toast('Body weight saved'); });
   $('[data-plates]').addEventListener('change', (e) => { state.settings.plates = e.target.value; save(); toast('Plates saved'); });
   $('[data-export]').addEventListener('click', exportFile);
+  $('[data-reset]').addEventListener('click', async () => {
+    if (!(await confirmBox('Delete ALL sessions, workouts, exercises and settings on this phone?', 'Delete all', true))) return;
+    if (!(await confirmBox('Really? This cannot be undone.', 'Yes, delete', true))) return;
+    localStorage.clear();
+    location.reload();
+  });
   $('[data-import]').addEventListener('change', async (e) => {
     const file = e.target.files[0];
     if (!file) return;

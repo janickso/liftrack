@@ -35,7 +35,8 @@ Own workout tracker that stays mine: no subscription, no account. Replaces Heavy
    - volume per exercise per session: sets × reps × weight (chart)
    While logging: one chart of the last 20 sessions, default = heaviest weight, switchable
    to volume or estimated 1RM. The y-axis spans only the lowest to highest value
-   ("squashed"), so small changes stay visible.
+   ("squashed"), so small changes stay visible. Touching the chart highlights the
+   nearest workout and shows its date, value and sets.
    Stats row while logging, for the current exercise in this session: total lifted
    volume, estimated 1RM (the highest estimate from any set; a rough indicator only),
    max weight (the heaviest weight logged today; rises with every ramp set), sets done,
@@ -153,7 +154,7 @@ Own workout tracker that stays mine: no subscription, no account. Replaces Heavy
     the past 4 sessions of this workout. Tapping a past session shows the same summary for
     it and highlights it; today's session is then at the top of the list.
     BACK returns to training (at the last logged set); FINISH stores the session and goes
-    to Home.
+    to Home. "Delete this workout" removes the shown session after a confirm dialog.
     "Change date / time" button: opens a simple modal in iOS standard style (native
     iOS date and time pickers) with SAVE and BACK/CLOSE. Used to file a forgotten
     session into the backlog: it is sorted in chronologically, everything (charts,
@@ -162,7 +163,8 @@ Not in scope (decided 2026-12-02): left/right hand test values (block holds alte
 hands, but one rep = both hands at the same weight, logged once; any difference
 between hands goes into the notepad if wanted).
 
-Units: kg only.
+Units: kg only. Dates without weekday (02.12.2026). No zoom in the app.
+All block lifts (all edges and blocks) are one exercise: "20mm Edge Lift" (decided 2026-12-03).
 
 ## 4. Edge cases
 - Phone locks, a call comes in or another app opens during a timer: timers show the

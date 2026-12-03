@@ -65,6 +65,11 @@ export function logSet(sessId, exId, { kg, reps, dur = 0, note = '' }, index = n
   });
 }
 
+/** Delete a whole session with all its sets. */
+export function deleteSession(id) {
+  change((st) => { st.sessions = st.sessions.filter((x) => x.id !== id); });
+}
+
 /** Delete one set by id (any session). */
 export function deleteSet(setId) {
   change((st) => { for (const s of st.sessions) s.sets = s.sets.filter((x) => x.id !== setId); });
