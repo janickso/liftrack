@@ -114,7 +114,7 @@ persistStorage();
 let updateReady = false;
 if ('serviceWorker' in navigator && window.isSecureContext) {
   const hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('sw.js').then((reg) => {
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
     document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update(); });
   });
   navigator.serviceWorker.addEventListener('controllerchange', () => {
