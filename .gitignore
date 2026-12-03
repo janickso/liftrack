@@ -1,0 +1,10 @@
+# Personal training data: never in the repository
+data/history/
+data/exports/
+
+# macOS
+.DS_Store
+
+# Early wireframe exports contain a HeavySet screenshot (not mine to publish)
+docs/wireframes/01_home_and_training_v1.png
+docs/wireframes/01_home_and_training_v2.png

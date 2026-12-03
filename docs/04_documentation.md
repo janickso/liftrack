@@ -1,0 +1,46 @@
+# 04 Documentation
+
+## Decision log
+
+### 2026-12-03 – Platform: web app on the iPhone home screen
+Options: home-screen web app vs native iPhone app (SwiftUI).
+- For the web app: the portfolio value for the career change (AI enablement / business
+  engineering) is the process (needs, spec, edge cases, decisions, wireframes, data
+  migration), which is the same on both platforms; anyone can open a web app via a link;
+  no USD 99/year developer account.
+- Accepted limits: no vibration on iOS web apps (verified: W3C implementation report,
+  caniuse) → "ding" sounds are enough; storage rules for home-screen apps are not clearly
+  documented by Apple → manual CSV export is part of the MVP.
+- Next step after the prototype: native App Store version (vibecoded), explained in
+  interviews as the planned follow-up.
+
+### 2026-12-03 – Block hold duration: per exercise, 5 s upward in 1 s steps
+Research 2026-12-02: no single current recommendation found.
+- C4HP (Tyler Nelson): recruitment pulls 3–5 s (secondary source: shared C4HP document)
+- Lattice block test: 7 s (Janick's older data)
+- Eva López max hangs: ~10 s
+- Long low-intensity holds (Sports Medicine – Open, 2024): strength gains similar to max hangs
+- Coach J Fire (Jesse Firestone, Camp 4): no published hold times found
+Janick assesses the best duration himself; the app keeps it a per-exercise setting.
+
+### 2026-12-03 – Repository structure
+GitHub-ready layout: the four project phases are numbered Markdown files in `docs/`
+(01 requirements, 02 specification, 03 build log, 04 documentation), the web app lives in
+`app/`, personal training data in `data/` stays out of Git (.gitignore).
+Note: publishing `app/` on GitHub Pages needs a GitHub Actions workflow (Pages from a
+branch only serves the root or `/docs`).
+
+### 2026-12-03 – Hosting: GitHub Pages (public repo)
+The app needs HTTPS to install to the home screen and work offline. GitHub Pages is free,
+HTTPS, and doubles as the portfolio link. A GitHub Actions workflow runs the logic tests
+and publishes `app/`. Training data (`data/`) and the early wireframe PNGs (they contain a
+HeavySet screenshot) are excluded via .gitignore.
+
+### 2026-12-03 – License
+No license file for now; decided when the product is done.
+
+## User guide
+(written when the app exists)
+
+## Data import
+(how the HeavySet export and training notes are converted; written during the build)
