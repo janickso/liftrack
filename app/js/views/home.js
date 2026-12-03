@@ -1,4 +1,5 @@
 // Home: workouts, running workout, empty workout, create, records, free timer, settings.
+import { icon } from '../icons.js';
 import { state, save, activeSession } from '../store.js';
 import { go } from '../app.js';
 import { startSession, resumeSession } from '../actions.js';
@@ -13,19 +14,19 @@ export function renderHome(root) {
     <div class="logo">lift<b>rack</b></div>
     <h2>Select workout</h2>
     <div class="list">
-      ${running ? `<button class="row running" data-resume><span>▶ ${esc(running.name)}</span><small>unfinished · tap to continue</small></button>` : ''}
+      ${running ? `<button class="row running" data-resume><span>${icon('play')} ${esc(running.name)}</span><small>unfinished · tap to continue</small></button>` : ''}
       ${state.workouts.map((w) => `
         <div class="row"><button class="row-main" data-preview="${w.id}">${esc(w.name)}</button>
         <button class="pill" data-edit="${w.id}">Edit</button></div>`).join('')}
       <button class="row" data-empty><span>Empty workout</span><small>add exercises as you go</small></button>
-      <button class="row add" data-create>＋ Create a workout</button>
-      <button class="row" data-records><span>★ Records</span></button>
+      <button class="row add" data-create><span>${icon('add')} Create a workout</span></button>
+      <button class="row" data-records><span>${icon('trophy')} Records</span></button>
     </div>
     <div class="home-bottom">
       <button class="freetimer" data-timerbar data-free>
-        ${free ? '<span data-total>0:00</span><b data-30>30</b><small>tap to stop</small>' : '<span>▶</span><small>start timer</small>'}
+        ${free ? '<span data-total>0:00</span><b data-30>30</b><small>tap to stop</small>' : `${icon('timer')}<small>start timer</small>`}
       </button>
-      <button class="gear" data-settings aria-label="settings">⚙︎</button>
+      <button class="gear" data-settings aria-label="settings">${icon('settings')}</button>
     </div>
   </main>`;
 

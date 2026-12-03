@@ -37,3 +37,6 @@ data/     personal training data (local only, excluded by .gitignore)
 December 2026: specification and wireframes done; build 1 (full MVP) done and tested on the computer; iPhone test next.
 
 Run the logic tests: `node --test app/tests/*.test.mjs`
+
+## Credits
+Icons: [Material Icons](https://github.com/google/material-design-icons) by Google, Apache License 2.0.

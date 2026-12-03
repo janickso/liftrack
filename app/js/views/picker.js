@@ -1,4 +1,5 @@
 // Exercise search: suggestions by name; creates a new exercise (with type) if none matches.
+import { icon } from '../icons.js';
 import { exerciseList, setCount, createExercise } from '../store.js';
 import { TYPES } from '../calc.js';
 import { esc, openModal } from '../ui.js';
@@ -19,7 +20,7 @@ export function pickExercise(onPick, excludeIds = []) {
         .slice(0, 30);
       results.innerHTML = found.map((e) => `<button class="row" data-id="${e.id}"><span>${esc(e.name)}</span><small>${TYPES[e.type]}</small></button>`).join('')
         + (text && !found.some((e) => e.name.toLowerCase() === text)
-          ? `<button class="row add" data-new>＋ Create “${esc(q.value.trim())}”</button>` : '');
+          ? `<button class="row add" data-new>${icon('add')} Create “${esc(q.value.trim())}”</button>` : '');
       results.querySelectorAll('[data-id]').forEach((b) => b.addEventListener('click', () => {
         close(); onPick(exerciseList().find((e) => e.id === b.dataset.id));
       }));

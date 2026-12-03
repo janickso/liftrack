@@ -1,4 +1,5 @@
 // Router, global 30 s timer, tick loop, start-up.
+import { icon } from './icons.js';
 import { state, save, activeSession } from './store.js';
 import { unlockAudio, ding, keepAwake, persistStorage } from './device.js';
 import { mmss } from './calc.js';
@@ -59,8 +60,8 @@ export function toggleTimer(t, now = Date.now()) {
 export function timerBarHTML() {
   return `<div class="timerbar" data-timerbar>
     <div class="tb-main"><div class="tb-total" data-total>0:00</div><div class="tb-30" data-30>30</div></div>
-    <button class="icon" data-mute aria-label="mute">${state.settings.muted ? '🔇' : '🔔'}</button>
-    <button class="icon" data-tpause aria-label="pause timer">⏸</button></div>`;
+    <button class="icon" data-mute aria-label="mute">${icon(state.settings.muted ? 'bellOff' : 'bell')}</button>
+    <button class="icon" data-tpause aria-label="pause timer">${icon('pause')}</button></div>`;
 }
 
 let lastCycle = null;
@@ -90,7 +91,7 @@ function tick() {
 document.addEventListener('click', (e) => {
   unlockAudio();
   const b = e.target.closest('[data-mute]');
-  if (b) { state.settings.muted = !state.settings.muted; save(); b.textContent = state.settings.muted ? '🔇' : '🔔'; }
+  if (b) { state.settings.muted = !state.settings.muted; save(); b.innerHTML = icon(state.settings.muted ? 'bellOff' : 'bell'); }
   const p = e.target.closest('[data-tpause]');
   if (p) {
     const sess = activeSession();

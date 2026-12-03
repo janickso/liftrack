@@ -1,4 +1,5 @@
 // Training screen: timer bar, navigation, progress, previous sessions, log panel, notepad.
+import { icon } from '../icons.js';
 import { state, change, save, activeSession, historyOf, setsOf, records, bwOf, undo } from '../store.js';
 import { go, timerBarHTML, render } from '../app.js';
 import { exitSession, logSet, deleteSet } from '../actions.js';
@@ -25,15 +26,15 @@ export function renderTraining(root, params, setTick) {
   root.innerHTML = `<main class="training">
     ${timerBarHTML()}
     <nav class="tnav">
-      <button data-list aria-label="exercise list">☰<small>list</small></button>
-      <button data-add aria-label="add exercise">＋<small>add</small></button>
-      ${s.workoutId ? '<button data-editw aria-label="edit workout">✎<small>workout</small></button>' : ''}
-      <button data-ramp aria-label="warm-up ramp">≣<small>warm-up</small></button>
-      <button data-exit aria-label="pause and exit">⏏<small>exit</small></button>
-      <button data-finish aria-label="finish">✓<small>finish</small></button>
+      <button data-list aria-label="exercise list">${icon('list')}<small>list</small></button>
+      <button data-add aria-label="add exercise">${icon('add')}<small>add</small></button>
+      ${s.workoutId ? `<button data-editw aria-label="edit workout">${icon('edit')}<small>workout</small></button>` : ''}
+      <button data-ramp aria-label="warm-up ramp">${icon('ramp')}<small>warm-up</small></button>
+      <button data-exit aria-label="pause and exit">${icon('exit')}<small>exit</small></button>
+      <button data-finish aria-label="finish">${icon('check')}<small>finish</small></button>
     </nav>
     <div class="sessiontotal">session: <b>${kg(sessionTotal(s))}</b></div>
-    ${ex ? exerciseHTML(s, ex, bw) : '<div class="empty-ex"><p>No exercise yet.</p><button class="btn primary" data-add2>＋ Add exercise</button></div>'}
+    ${ex ? exerciseHTML(s, ex, bw) : `<div class="empty-ex"><p>No exercise yet.</p><button class="btn primary" data-add2>${icon('add')} Add exercise</button></div>`}
   </main>`;
 
   const $ = (sel) => root.querySelector(sel);
@@ -83,8 +84,8 @@ function exerciseHTML(s, ex, bw) {
   };
   const noE1 = TIMER_TYPES.includes(ex.type);
   return `
-    <div class="exnav"><button data-prev ${s.current === 0 ? 'disabled' : ''}>‹</button>
-      <h1 data-list2>${esc(ex.name)}</h1><button data-next ${s.current >= s.exOrder.length - 1 ? 'disabled' : ''}>›</button></div>
+    <div class="exnav"><button data-prev ${s.current === 0 ? 'disabled' : ''}>${icon('left')}</button>
+      <h1 data-list2>${esc(ex.name)}</h1><button data-next ${s.current >= s.exOrder.length - 1 ? 'disabled' : ''}>${icon('right')}</button></div>
     <div class="seg">${[['max', 'Heaviest'], ['vol', 'Volume'], ...(noE1 ? [] : [['1rm', 'Est. 1RM']])].map(([k, l]) => `<button data-metric="${k}" class="${metric === k ? 'on' : ''}">${l}</button>`).join('')}</div>
     ${lineChart(chartSessions.map(point))}
     <div class="past">${hist.slice(0, 4).map((x) => {
@@ -106,13 +107,13 @@ function exerciseHTML(s, ex, bw) {
         <button class="exertimer" data-extimer>${timerFieldHTML(s, ex)}</button>
       </div>
       <div class="lp-inputs">
-        <label><small>set</small><select data-set>${Array.from({ length: today.length + 1 }, (_, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${i + 1}${i < today.length ? ' ✎' : ''}</option>`).join('')}</select></label>
+        <label><small>set</small><select data-set>${Array.from({ length: today.length + 1 }, (_, i) => `<option value="${i}" ${i === idx ? 'selected' : ''}>${i + 1}${i < today.length ? ' (edit)' : ''}</option>`).join('')}</select></label>
         <label><small>kg${ex.type === 'bodyweight' ? ' added' : ''}</small><input data-kg type="number" inputmode="decimal" step="any" value="${editing ? editing.kg : esc(d.kg)}" placeholder="${sug ? num(sug.kg) : ''}"></label>
         <label><small>reps</small><input data-reps type="number" inputmode="decimal" step="any" value="${editing ? editing.reps : esc(d.reps)}" placeholder="${sug ? num(sug.reps) : ''}"></label>
         <button class="store" data-store>${editing ? 'SAVE' : 'LOG'}</button>
       </div>
       <div class="todaysets">${today.map((x, i) => `<button class="chip ${rec.has(x.id) ? 'pr' : ''}" data-chip="${i}">
-        ${rec.has(x.id) ? '★ ' : ''}${num(x.kg)}×${num(x.reps)}${x.dur ? ` @${x.dur}s` : ''}<small>${kg(setVolume(x, ex.type, bw))}</small></button>`).join('')}</div>
+        ${rec.has(x.id) ? icon('star') : ''}${num(x.kg)}×${num(x.reps)}${x.dur ? ` @${x.dur}s` : ''}<small>${kg(setVolume(x, ex.type, bw))}</small></button>`).join('')}</div>
     </section>
     <label class="notepad"><small>Notes for ${esc(ex.name)} (shown next time)</small>
       <textarea data-notepad rows="3" placeholder="e.g. go +2 kg, add a set">${esc(s.notes?.[ex.id] || '')}</textarea></label>`;
@@ -123,7 +124,7 @@ function timerFieldHTML(s, ex, now = Date.now()) {
   const resting = s.rest && s.rest.ex === ex.id && s.rest.endsAt > now;
   if (resting) return `<b data-restcount>${mmss((s.rest.endsAt - now) / 1000)}</b><small>rest${ex.type === 'blockhold' ? ' · tap = next rep' : ''}</small>`;
   if (ex.type === 'blockhold') return '<b>next rep</b><small>tap</small>';
-  if (TIMER_TYPES.includes(ex.type)) return '<b>▶ timer</b><small>tap</small>';
+  if (TIMER_TYPES.includes(ex.type)) return `<b>${icon('play')}</b><small>timer</small>`;
   return ex.rest.on ? `<b>${mmss(ex.rest.sec)}</b><small>rest timer</small>` : '<b>off</b><small>rest timer</small>';
 }
 

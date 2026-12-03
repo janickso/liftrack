@@ -1,4 +1,5 @@
 // Finished training page (summary) and "previously finished workout" (preview before START).
+import { icon } from '../icons.js';
 import { state, sessionsSorted, setsOf, records, bwOf } from '../store.js';
 import { go } from '../app.js';
 import { finishSession, deleteExerciseSets, deleteSet, moveSession, logSet, sessionById } from '../actions.js';
@@ -31,7 +32,7 @@ function detailsHTML(s, editable) {
     return `<section class="exblock">
       <div class="exhead"><h3>${esc(ex?.name)}</h3>
         ${editable ? `<button class="pill" data-exedit="${exId}">Edit</button><button class="pill danger" data-exdel="${exId}">Delete</button>` : ''}</div>
-      <div class="setline">${sets.map((x) => `<span class="${rec.has(x.id) ? 'pr' : ''}">${num(x.kg)}×${num(x.reps)}${x.dur ? ` @${x.dur}s` : ''}${rec.has(x.id) ? ' ★' : ''}</span>`).join('')}</div>
+      <div class="setline">${sets.map((x) => `<span class="${rec.has(x.id) ? 'pr' : ''}">${num(x.kg)}×${num(x.reps)}${x.dur ? ` @${x.dur}s` : ''}${rec.has(x.id) ? icon('star') : ''}</span>`).join('')}</div>
       <div class="muted small">total ${kg(total)}</div>
       ${notes.length ? `<div class="note">${notes.map(esc).join(' · ')}</div>` : ''}
     </section>`;
@@ -75,7 +76,7 @@ export function editSetsModal(sessId, exId, after) {
       <span>${i + 1}</span><input type="number" inputmode="decimal" step="any" value="${x.kg}" data-kg aria-label="kg">
       <input type="number" inputmode="decimal" step="any" value="${x.reps}" data-reps aria-label="reps">
       <input type="text" value="${esc(x.note)}" data-note placeholder="note">
-      <button class="pill danger" data-del="${x.id}">✕</button></div>`).join('')}</div>`,
+      <button class="pill danger" data-del="${x.id}" aria-label="delete set">${icon('delete')}</button></div>`).join('')}</div>`,
   (el, close) => {
     el.querySelectorAll('[data-del]').forEach((d) => d.addEventListener('click', () => { deleteSet(d.dataset.del); close(); after(); toast('Set deleted'); }));
     el.querySelector('[data-save]').addEventListener('click', () => {
@@ -118,7 +119,7 @@ export function renderSummary(root, params) {
   const list = shown.id === today.id ? past : [today, ...past];
   const chart = [today, ...sameWorkout(today, today.workoutId).filter((x) => x.id !== today.id)];
   root.innerHTML = `<main class="summary">${pageHTML(shown, list, shown.id, today.name, chart)}
-    <button class="row" data-date>📅 Change date / time (backlog)</button>
+    <button class="row" data-date><span>${icon('event')} Change date / time (backlog)</span></button>
     <div class="bottombar"><button class="btn" data-back>Back</button><button class="btn primary" data-finish>${today.status === 'active' ? 'Finish' : 'Done'}</button></div></main>`;
   const rerender = () => renderSummary(root, { ...params });
   wireEditing(root, shown, rerender);

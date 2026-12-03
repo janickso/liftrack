@@ -1,4 +1,5 @@
 // Workout builder: name, exercises (drag to reorder, delete), add exercise.
+import { icon } from '../icons.js';
 import { state, change, uid, historyOf, setsOf } from '../store.js';
 import { go } from '../app.js';
 import { setsText } from '../calc.js';
@@ -19,10 +20,10 @@ export function renderBuilder(root, params) {
     <label class="form">Workout name<input data-name value="${esc(d.name)}" placeholder="e.g. Kraft"></label>
     <div class="list" data-items>${d.items.map((id, i) => `
       <div class="row builder-row" data-i="${i}">
-        <span class="handle" data-handle aria-label="drag">☰</span>
+        <span class="handle" data-handle aria-label="drag">${icon('drag')}</span>
         <div class="grow"><div>${esc(state.exercises[id]?.name)}</div><small class="muted">${esc(lastSets(id)) || 'not done yet'}</small></div>
-        <button class="pill danger" data-del="${i}">Delete</button></div>`).join('')}</div>
-    <button class="row add" data-add>＋ Add exercise</button>
+        <button class="pill danger" data-del="${i}" aria-label="delete">${icon('delete')}</button></div>`).join('')}</div>
+    <button class="row add" data-add><span>${icon('add')} Add exercise</span></button>
     ${existing ? '<button class="row danger-text" data-remove>Delete this workout</button>' : ''}
   </main>`;
 
@@ -59,7 +60,7 @@ export function renderBuilder(root, params) {
   });
 }
 
-/** Drag and drop by the ☰ handle (pointer events, works with touch). */
+/** Drag and drop by the drag handle (pointer events, works with touch). */
 function enableDrag(list, onDrop) {
   list.querySelectorAll('[data-handle]').forEach((h) => {
     h.addEventListener('pointerdown', (e) => {

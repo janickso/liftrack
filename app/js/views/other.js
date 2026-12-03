@@ -1,4 +1,5 @@
 // Records list and Settings (body weight, plates, export, import).
+import { icon } from '../icons.js';
 import { state, change, records, setCount, save } from '../store.js';
 import { go, render } from '../app.js';
 import { num } from '../calc.js';
@@ -14,10 +15,10 @@ export function renderRecords(root) {
     .map(([id, r]) => ({ id, r, last: r.lastRecordT || Math.max(r.maxKgT, r.maxE1T), n: setCount(id) }))
     .sort((a, b) => b.last - a.last || b.n - a.n);
   root.innerHTML = `<main class="records">
-    <div class="sheet-head"><button data-back>‹ Home</button><b>Records</b><span></span></div>
+    <div class="sheet-head"><button data-back>${icon('left')}Home</button><b>Records</b><span></span></div>
     <div class="list">${rows.map(({ id, r, n }) => `<div class="recrow">
       <div class="grow"><b>${esc(state.exercises[id].name)}</b><small class="muted"> · ${n} sets</small></div>
-      <div class="recvals"><span>★ ${num(r.maxKg)} kg <small>${fmtDate(r.maxKgT)}</small></span>
+      <div class="recvals"><span>${icon('star', 'gold')} ${num(r.maxKg)} kg <small>${fmtDate(r.maxKgT)}</small></span>
       ${r.maxE1 ? `<span>1RM ≈ ${num(Math.round(r.maxE1 * 10) / 10)} kg <small>${fmtDate(r.maxE1T)}</small></span>` : ''}</div></div>`).join('')
       || '<p class="muted">No sets logged yet.</p>'}</div></main>`;
   root.querySelector('[data-back]').addEventListener('click', () => go('home'));
@@ -27,7 +28,7 @@ export function renderRecords(root) {
 export function renderSettings(root) {
   const nSets = state.sessions.reduce((a, s) => a + s.sets.length, 0);
   root.innerHTML = `<main class="settings">
-    <div class="sheet-head"><button data-back>‹ Home</button><b>Settings</b><span></span></div>
+    <div class="sheet-head"><button data-back>${icon('left')}Home</button><b>Settings</b><span></span></div>
     <div class="form">
       <label>Body weight (kg)<input type="number" inputmode="decimal" step="any" data-bw value="${state.settings.bw ?? ''}" placeholder="not set"></label>
       <p class="muted small">New sessions use this value; past sessions keep theirs.</p>
@@ -36,8 +37,8 @@ export function renderSettings(root) {
     <h2>Data</h2>
     <p class="muted small">${state.sessions.length} sessions · ${nSets} sets · ${Object.keys(state.exercises).length} exercises · stored only on this phone.</p>
     <div class="list">
-      <button class="row" data-export>⬆︎ Export all data (CSV)</button>
-      <label class="row">⬇︎ Import CSV (HeavySet or liftrack export)<input type="file" accept=".csv,text/csv" data-import hidden></label>
+      <button class="row" data-export><span>${icon('upload')} Export all data (CSV)</span></button>
+      <label class="row"><span>${icon('download')} Import CSV (HeavySet or liftrack export)</span><input type="file" accept=".csv,text/csv" data-import hidden></label>
     </div>
     <p class="muted small">Export regularly: if the phone is lost or the app removed, the export file restores everything.</p>
   </main>`;
