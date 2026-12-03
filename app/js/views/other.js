@@ -5,6 +5,8 @@ import { go, render } from '../app.js';
 import { num } from '../calc.js';
 import { exportCSV, parseCSV, importRows } from '../csv.js';
 import { uid } from '../store.js';
+
+export const APP_VERSION = '1.0';
 import { esc, fmtDate, openModal, toast, confirmBox } from '../ui.js';
 
 /** Records tab: per exercise, newest record first, then most completed sets. */
@@ -43,6 +45,7 @@ export function renderSettings(root) {
     <p class="muted small">Export regularly: if the phone is lost or the app removed, the export file restores everything.</p>
     <div class="list"><button class="row danger-text" data-reset><span>${icon('delete')} Delete all data</span></button></div>
     <p class="muted small">For a fresh start before importing a corrected history file. Export first if unsure.</p>
+    <p class="muted small center">liftrack ${APP_VERSION} · © 2026 Janick Sommer · MIT License</p>
   </main>`;
   const $ = (s) => root.querySelector(s);
   $('[data-back]').addEventListener('click', () => go('home'));

@@ -1,6 +1,6 @@
 // Service worker: caches the app so it works fully offline (flight mode).
 // Bump VERSION after every change, so phones load the new files.
-const VERSION = 'liftrack-v6';
+const VERSION = 'liftrack-1.0';
 const FILES = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'icons/icon-180.png', 'icons/icon-192.png', 'icons/icon-512.png',

@@ -1,5 +1,7 @@
 {
   "name": "liftrack",
+  "version": "1.0.0",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": { "test": "node --test app/tests/*.test.mjs" }

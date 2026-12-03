@@ -48,8 +48,9 @@ foreground; when one is installed, the app reloads once to show it – never dur
 training (then it waits until the training screen is left). Every change bumps VERSION
 in sw.js.
 
-### 2026-12-03 – License
-No license file for now; decided when the product is done.
+### 2026-12-03 – License: MIT, version 1.0
+The project may be reused: MIT License (permissive, standard, keeps the copyright notice).
+This state is version 1.0 (git tag v1.0.0); later changes count up from there.
 
 ## User guide
 (written when the app exists)
